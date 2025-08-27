@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Interior Design Course Design System */
+
+@layer base {
+  :root {
+    /* Core Brand Colors - HSL format */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Brand Colors */
+    --primary: 56 75% 35%; /* Refined olive gold */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 56 85% 50%;
+    --primary-dark: 56 65% 25%;
+
+    --secondary: 236 30% 45%; /* Refined indigo navy */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 236 35% 55%;
+
+    --accent: 56 75% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 75%;
+
+    --destructive: 0 85% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 18%;
+    --ring: 56 75% 35%;
+
+    --radius: 1rem;
+
+    /* Premium Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 2%) 0%, hsl(0 0% 8%) 50%, hsl(0 0% 3%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(0 0% 8%) 100%);
+
+    /* Sophisticated Shadows */
+    --shadow-luxury: 0 25px 80px -15px hsl(var(--primary) / 0.25), 0 0 0 1px hsl(var(--border));
+    --shadow-card: 0 20px 50px -10px hsl(0 0% 0% / 0.4), 0 0 0 1px hsl(var(--border) / 0.5);
+    --shadow-glow: 0 0 60px hsl(var(--primary) / 0.3), 0 25px 80px -15px hsl(var(--primary) / 0.2);
+    --shadow-video: 0 30px 100px -20px hsl(0 0% 0% / 0.6);
+
+    /* Typography Scale */
+    --font-poppins: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem; 
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+    --text-5xl: 3rem;
+    --text-6xl: 3.75rem;
+
+    /* Premium Animations */
+    --transition-luxury: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-quick: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 56 75% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 236 30% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 75%;
+    --accent: 56 75% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 85% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 25%;
+    --input: 0 0% 18%;
+    --ring: 56 75% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins;
+    font-family: var(--font-poppins);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Luxury Typography */
+  .display-1 {
+    @apply text-6xl md:text-7xl lg:text-8xl font-black leading-none tracking-tight;
+  }
+
+  .display-2 {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight;
+  }
+
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+
+  .heading-2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight;
+  }
+
+  .body-large {
+    @apply text-xl md:text-2xl leading-relaxed;
+  }
+
+  /* Premium Gradients */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-secondary {
+    background: var(--gradient-secondary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Luxury Card System */
+  .luxury-card {
+    background: var(--gradient-card);
+    @apply border border-border rounded-2xl p-8 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-luxury)] transition-[var(--transition-luxury)];
+  }
+
+  .glow-card {
+    @apply luxury-card hover:shadow-[var(--shadow-glow)] hover:border-primary/30;
+  }
+
+  .video-container {
+    @apply rounded-3xl overflow-hidden shadow-[var(--shadow-video)] ring-1 ring-border/50 hover:ring-primary/30 transition-[var(--transition-luxury)];
+  }
+
+  /* Premium Button Animations */
+  .btn-hover-lift {
+    @apply transform transition-[var(--transition-luxury)] hover:-translate-y-2 hover:shadow-[var(--shadow-luxury)] active:translate-y-0;
+  }
+
+  .btn-bounce {
+    @apply transition-[var(--transition-bounce)] hover:scale-105 active:scale-95;
+  }
+
+  /* Advanced Animations */
+  .animate-fade-in-up {
+    animation: fadeInUp 1s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(60px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Premium Section Spacing */
+  .section-padding {
+    @apply py-24 md:py-32 px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .container-narrow {
+    @apply max-w-4xl mx-auto;
+  }
+
+  /* Responsive Video */
+  .video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+  }
+
+  .video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
